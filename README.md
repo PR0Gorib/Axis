@@ -4,9 +4,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Built with Tauri](https://img.shields.io/badge/Built%20with-Tauri-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-informational)](https://github.com/PR0Gorib/Axis/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-informational)](https://github.com/PR0Gorib/Axis/releases)
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/PR0Gorib/badge.svg)](https://hub.xerj.org/contributors/PR0Gorib)
 
-![Main View](assets/Axis-main.gif)
+![Axis — if it can be rated, it can be ranked](assets/axis-banner-hero.png)
 
 Axis is an open-source desktop application built with HTML, CSS, JavaScript, and Tauri that lets you compare, rank, and organize virtually anything.
 
@@ -21,6 +22,8 @@ Grab the latest build for your platform from the **[Releases page](https://githu
 ---
 
 ## Screenshots
+
+![Compare, rank and share — radar comparison, list view, light theme and share-as-image export](assets/axis-banner-showcase.png)
 
 <table>
   <tr>
@@ -55,22 +58,27 @@ Grab the latest build for your platform from the **[Releases page](https://githu
   </tr>
 </table>
 
+### Make it yours
+
+![Three accent themes — Red/Teal, Plum/Amber and Forest/Terracotta — each in dark and light mode](assets/axis-banner-themes.png)
+
 ---
 
-# Features
+## Features
 
 - Custom ranking categories, with starter templates to get going quickly
 - Multiple projects — keep separate comparison lists (e.g. Games, Movies, Restaurants) with their own items, categories, and backups
 - Side-by-side comparison mode with radar and bar chart visualizations, plus a full-screen radar zoom for detailed reading
 - Dynamic rankings, podiums & score tiers
+- Score history — every item tracks how its scores change over time, charted overall or per category in the item panel
 - Search, tag filtering, and score-range filtering
 - Advanced image manager (up to 5 images per item)
-- Share individual items or full rankings as exported images — leaderboard exports support both list and grid layouts
-- XLSX, JSON & ZIP import/export support, including bulk image import
+- Share individual items or full rankings as exported images — leaderboard exports support both list and grid layouts and use your active accent color
+- XLSX, JSON & ZIP import/export support, including bulk image import — duplicate-aware, so name matches can be merged, skipped, or kept as separate items
 - Bulk stat editing tools
 - Automatic backups & restore manager
 - Favorites / pinned items
-- Keyboard shortcuts
+- Keyboard shortcuts for adding, editing and deleting items, searching, switching projects, and browsing and zooming images — with a built-in reference in Settings
 - Dark & Light themes, three accent color pairings (Red/Teal, Plum/Amber, Forest/Terracotta) with a full UI-wide color overhaul per theme
 - Smooth transitions throughout — animated re-ranking when you sort or filter, and a crossfade when switching between grid and list view
 - Per-project stat scale — each project remembers its own 0–10 or 0–100 scoring range
