@@ -1,14 +1,13 @@
 {
   "name": "axis",
   "private": true,
-  "version": "1.7.0",
+  "version": "1.9.0",
   "type": "module",
   "scripts": {
     "tauri": "tauri"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"
-
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.1",
