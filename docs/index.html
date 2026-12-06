@@ -222,6 +222,9 @@
     .code-note { margin: 12px 0 0 !important; font-size: .9rem; }
     .code-note a { color: var(--accent-light); }
 
+    .fine { margin: 14px 0 0 !important; font-size: .9rem !important; color: var(--dim) !important; }
+    .fine a { color: var(--muted); }
+
     /* ---------- footer ---------- */
     footer { border-top: 1px solid rgba(255, 255, 255, .07); padding: 40px 0 56px; color: var(--dim); font-size: .95rem; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; align-items: flex-start; }
@@ -229,6 +232,10 @@
     .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
     .foot nav a { color: var(--muted); text-decoration: none; }
     .foot nav a:hover { color: var(--text); text-decoration: underline; }
+    .legal { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .07); }
+    .legal h2 { font: 700 .9rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .legal p { margin: 0 0 10px; max-width: 62rem; font-size: .88rem; line-height: 1.6; color: var(--dim); }
+    .legal a { color: var(--muted); }
 
     @media (prefers-reduced-motion: no-preference) {
       @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -373,6 +380,7 @@
           <div class="kicker">Screenshots</div>
           <h2 id="shots-title">See it in action</h2>
           <p>Real screens from the app, using a library of games scored across ten categories.</p>
+          <p class="fine">The sample data is a personal ranking of Grand Theft Auto games. Game artwork and names belong to their owners &mdash; see the <a href="#disclaimer">disclaimer</a>.</p>
         </div>
 
         <div class="gallery">
@@ -457,7 +465,15 @@ npm run tauri dev</code></pre>
         <a href="https://github.com/PR0Gorib/Axis/releases">Releases</a>
         <a href="https://github.com/PR0Gorib/Axis/issues">Report an issue</a>
         <a href="https://github.com/PR0Gorib/Axis/blob/HEAD/LICENSE">MIT License</a>
+        <a href="#disclaimer">Disclaimer</a>
       </nav>
+    </div>
+    <div class="wrap legal" id="disclaimer">
+      <h2>Disclaimer</h2>
+      <p>Axis is an independent, open-source project. It is not affiliated with, endorsed by, or sponsored by Take-Two Interactive, Rockstar Games, or any other game publisher.</p>
+      <p>Grand Theft Auto and all related names, logos, cover art and other artwork are trademarks and copyrighted works of their respective owners. They appear in screenshots on this site only as sample data from a personal ranking, shown for illustration. No ownership or license is claimed over them.</p>
+      <p>Axis&rsquo;s source code is released under the MIT License. That license covers the code only, not any third-party artwork visible in screenshots.</p>
+      <p>If you are a rights holder and would like any image removed, please <a href="https://github.com/PR0Gorib/Axis/issues">open an issue</a> or reach out via my <a href="https://github.com/PR0Gorib">GitHub profile</a> and it will be taken down promptly.</p>
     </div>
   </footer>
 
