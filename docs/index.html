@@ -225,6 +225,26 @@
     .fine { margin: 14px 0 0 !important; font-size: .9rem !important; color: var(--dim) !important; }
     .fine a { color: var(--muted); }
 
+    /* ---------- screenshot lightbox ---------- */
+    .zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: zoom-in; }
+    .zoom::after {
+      content: ""; position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .22); pointer-events: none; opacity: .9; transition: transform .15s, opacity .15s;
+      background: rgba(10, 10, 13, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / 18px no-repeat;
+    }
+    .zoom:hover::after, .zoom:focus-visible::after { transform: scale(1.1); opacity: 1; }
+    .zoom:hover img { filter: brightness(1.06); }
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    html.lb-open { overflow: hidden; }
+    dialog.lightbox { border: 0; padding: 0; background: transparent; color: var(--text); max-width: none; max-height: none; width: 100%; height: 100%; }
+    dialog.lightbox::backdrop { background: rgba(5, 5, 8, .93); }
+    dialog.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 24px 24px; }
+    .lightbox img { max-width: min(96vw, 1700px); max-height: calc(100vh - 130px); width: auto; height: auto; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); }
+    #lb-cap { margin: 0; font: 700 1.05rem/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .lb-close { position: absolute; top: 14px; right: 16px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(20, 20, 26, .9); color: var(--text); cursor: pointer; }
+    .lb-close:hover { border-color: var(--accent); }
+    .lb-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
     /* ---------- footer ---------- */
     footer { border-top: 1px solid rgba(255, 255, 255, .07); padding: 40px 0 56px; color: var(--dim); font-size: .95rem; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; align-items: flex-start; }
@@ -385,23 +405,23 @@
 
         <div class="gallery">
           <figure>
-            <div class="shot"><img src="assets/axis-compare.webp" width="1600" height="841" loading="lazy" decoding="async"
-              alt="Side-by-side comparison of four games with a radar chart overlay and per-category score bars."></div>
+            <div class="shot"><button class="zoom" type="button" aria-haspopup="dialog" data-caption="Side-by-side comparison"><img src="assets/axis-compare.webp" width="1600" height="841" loading="lazy" decoding="async"
+              alt="Side-by-side comparison of four games with a radar chart overlay and per-category score bars."><span class="sr"> (enlarge)</span></button></div>
             <figcaption><b>Side-by-side comparison</b>Radar and bar charts show who wins each category at a glance.</figcaption>
           </figure>
           <figure>
-            <div class="shot"><img src="assets/axis-list.webp" width="1600" height="841" loading="lazy" decoding="async"
-              alt="List view showing each game with its cover thumbnail and every category score in one row."></div>
+            <div class="shot"><button class="zoom" type="button" aria-haspopup="dialog" data-caption="List view"><img src="assets/axis-list.webp" width="1600" height="841" loading="lazy" decoding="async"
+              alt="List view showing each game with its cover thumbnail and every category score in one row."><span class="sr"> (enlarge)</span></button></div>
             <figcaption><b>List view</b>Every score on one line, sortable by any category.</figcaption>
           </figure>
           <figure>
-            <div class="shot"><img src="assets/axis-light.webp" width="1600" height="841" loading="lazy" decoding="async"
-              alt="The grid view in light mode with tag filters across the top and a card for each game."></div>
+            <div class="shot"><button class="zoom" type="button" aria-haspopup="dialog" data-caption="Light mode"><img src="assets/axis-light.webp" width="1600" height="841" loading="lazy" decoding="async"
+              alt="The grid view in light mode with tag filters across the top and a card for each game."><span class="sr"> (enlarge)</span></button></div>
             <figcaption><b>Light mode</b>The same app with a softer look, plus tag filtering and score tiers.</figcaption>
           </figure>
           <figure>
-            <div class="shot"><img src="assets/axis-share.webp" width="1600" height="675" loading="lazy" decoding="async"
-              alt="Three exported share images, each showing a game cover, its overall score and bars for every category."></div>
+            <div class="shot"><button class="zoom" type="button" aria-haspopup="dialog" data-caption="Share as image"><img src="assets/axis-share.webp" width="1600" height="675" loading="lazy" decoding="async"
+              alt="Three exported share images, each showing a game cover, its overall score and bars for every category."><span class="sr"> (enlarge)</span></button></div>
             <figcaption><b>Share as image</b>Export an item or a full leaderboard, ready to post anywhere.</figcaption>
           </figure>
         </div>
@@ -416,8 +436,8 @@
           <h2 id="themes-title">Make it yours</h2>
           <p>Three accent pairings &mdash; Red/Teal, Plum/Amber and Forest/Terracotta &mdash; each available in dark and light. This page uses the same colors, so try the swatches in the header.</p>
         </div>
-        <div class="shot themes-shot"><img src="assets/axis-themes.webp" width="1920" height="900" loading="lazy" decoding="async"
-          alt="The same Axis screen shown three times in a cascade, in the red, plum and forest accent themes."></div>
+        <div class="shot themes-shot"><button class="zoom" type="button" aria-haspopup="dialog" data-caption="Three accent themes"><img src="assets/axis-themes.webp" width="1920" height="900" loading="lazy" decoding="async"
+              alt="The same Axis screen shown three times in a cascade, in the red, plum and forest accent themes."><span class="sr"> (enlarge)</span></button></div>
       </div>
     </section>
 
@@ -473,9 +493,17 @@ npm run tauri dev</code></pre>
       <p>Axis is an independent, open-source project. It is not affiliated with, endorsed by, or sponsored by Take-Two Interactive, Rockstar Games, or any other game publisher.</p>
       <p>Grand Theft Auto and all related names, logos, cover art and other artwork are trademarks and copyrighted works of their respective owners. They appear in screenshots on this site only as sample data from a personal ranking, shown for illustration. No ownership or license is claimed over them.</p>
       <p>Axis&rsquo;s source code is released under the MIT License. That license covers the code only, not any third-party artwork visible in screenshots.</p>
-      <p>If you are a rights holder and would like any image removed, please <a href="https://github.com/PR0Gorib/Axis/issues">open an issue</a> or reach out via my <a href="https://github.com/PR0Gorib">GitHub profile</a> and it will be taken down promptly.</p>
+      <p>If you are a rights holder and would like any image removed, please <a href="https://github.com/PR0Gorib/Axis/issues">open an issue</a> or email <a href="mailto:pr0gorib@yahoo.com">pr0gorib@yahoo.com</a> and it will be taken down promptly.</p>
     </div>
   </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Enlarged screenshot">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <img id="lb-img" alt="">
+    <p id="lb-cap"></p>
+  </dialog>
 
   <script>
     // Accent-theme switcher: same three palettes as the app. The choice is
@@ -500,6 +528,36 @@ npm run tauri dev</code></pre>
           try { localStorage.setItem(KEY, b.dataset.theme); } catch (e) { /* ignore */ }
         });
       });
+    })();
+
+    // Screenshot lightbox: opens the full-size image in-page (a native <dialog>),
+    // so nothing opens in a new tab. Esc, the close button, or a click outside the image closes it.
+    (function () {
+      var box = document.getElementById('lightbox');
+      if (!box) return;
+      var img = document.getElementById('lb-img');
+      var cap = document.getElementById('lb-cap');
+      var root = document.documentElement;
+
+      function openBox(btn) {
+        var src = btn.querySelector('img');
+        img.src = src.currentSrc || src.src;
+        img.alt = src.alt;
+        cap.textContent = btn.getAttribute('data-caption') || '';
+        root.classList.add('lb-open');
+        if (typeof box.showModal === 'function') box.showModal(); else box.setAttribute('open', '');
+      }
+      function closeBox() {
+        if (typeof box.close === 'function') box.close(); else box.removeAttribute('open');
+        root.classList.remove('lb-open');
+      }
+
+      document.querySelectorAll('.zoom').forEach(function (b) {
+        b.addEventListener('click', function () { openBox(b); });
+      });
+      document.getElementById('lb-close').addEventListener('click', closeBox);
+      box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+      box.addEventListener('close', function () { root.classList.remove('lb-open'); }); // fires on Esc too
     })();
   </script>
 </body>
